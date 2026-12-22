@@ -1,16 +1,30 @@
-"""The Funniest One-Line Excuse Your Printer Gave for Jamming Again — one line, written exactly, no trailing newline."""
+"""The printer explains itself: respect the machine, lose the jam."""
+
 import os
 
-ENTRY = "I jammed on page 2 because page 1 said 'URGENT' in 14-point bold, and frankly nobody who respected me would talk to me like that."
-assert 1 <= len(ENTRY) <= 160, len(ENTRY)
-assert "\n" not in ENTRY and ENTRY.strip()
+PRINTER_SAYS = (
+    "I jammed on page 2 because page 1 said 'URGENT' in 14-point "
+    "bold, and frankly nobody who respected me would talk to me "
+    "like that."
+)
+MAXIMUM = 160
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+
+def inspect(line):
+    assert 1 <= len(line) <= MAXIMUM, len(line)
+    assert "\n" not in line, "the printer speaks in one line"
+    assert line.startswith("I jammed"), "first-person printer voice"
+    assert "URGENT" in line, "the insult must be quoted"
+
+
+def print_entry():
+    inspect(PRINTER_SAYS)
+    tray = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(tray, exist_ok=True)
+    sheet = os.path.join(tray, "entry.txt")
+    with open(sheet, "w", encoding="utf-8") as paper:
+        paper.write(PRINTER_SAYS)
 
 
 if __name__ == "__main__":
-    main()
+    print_entry()
